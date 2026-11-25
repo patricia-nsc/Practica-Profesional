@@ -34,7 +34,7 @@ para q NO me ponga header en las primeras secciones! (resumen, agradecimientos, 
 Quiero expresar mis más profundos agradecimientos.
 
 
-En primer lugar, a Nanda y Fede. Por confiar en que yo podría hacer este análisis. Por todo el tiempo que invirtieron en leer mis intentos y por todas las sugerencias que hacían para juntos lograr que este informe alcance su mejor versión. Supongo que no debe ser fácil leer este tipo de escritos, noto y valoro muchísimo todo su esfuerzo. Gracias por haber estado tan comprometidos, por haberme acompañado en este último tiempo. Ojalá muchos otros estudiantes también tengan la oportunidad de terminar sus carreras junto a ellos. Siempre voy a estar inmensamente agradecida. Ojalá pudiera devolverles todo lo que recibí.
+En primer lugar, a Nanda y Fede. Por confiar en que yo podría hacer este análisis. Por todo el tiempo que invirtieron en leer mis intentos y por todas las sugerencias que hacían para juntos lograr que este informe alcance su mejor versión. Supongo que no debe ser fácil leer este tipo de escritos, noto y valoro muchísimo todo su esfuerzo, estuvieron muy comprometidos. Ojalá muchos otros estudiantes también tengan la oportunidad de terminar sus carreras junto a ellos. Siempre voy a estar inmensamente agradecida. Ojalá pudiera devolverles todo lo que recibí.
 
 
 
@@ -48,13 +48,13 @@ A cada uno de los profesores que tuve. Gracias por haber sido tan generosos con 
 A la UNR, en especial a la FCEyE. Es un lugar en el que aprendí una cantidad tan grande de cosas que nunca hubiera imaginado, un lugar del que me llevo hermosas amistades y sin duda, un lugar en el que crecí.
 
 
-A mi familia por celebrar cada aprobada, por cada café, por cada plato de comida, por haberme dado la oportunidad de dedicarme a estudiar lo que me gusta. Detrás de un logro, hay seres queridos que brindan mucho apoyo, que representan un sostén.
+A mi familia por celebrar cada aprobada, por cada café, por cada plato de comida, por cada palabra de aliento, por haberme dado la oportunidad de estudiar. Detrás de cada logro, hay afectos que representan un sostén.
 
 
-A mis amigos de la vida, en especial a la tía Giuli y Giuli, y a mis facuamigos. Gracias por haberle dado color al camino, por las juntadas, por los almuerzos en el comedor, por los mates, por las risas. Siempre me sentí acompañada y escuchada, en las buenas y en las malas. Mención especial para Marian por haberme bancado en situaciones que me sobrepasaban, para Karen por haberme introducido al mundo del mate, para el Naju por abrirme la cuenta del comedor, para Pri y Sabi por las miles de fotos y ovaciones en los días especiales.
+A mis amigos de la vida, en especial a la tía Giuli y Giuli, y a mis facuamigos. Gracias por haberle dado color al camino, por las juntadas, por los almuerzos en el comedor, por los mates, por las risas. Siempre me sentí acompañada y escuchada, en las buenas y en las malas. Mención especial para Marian por haberme bancado en situaciones que me sobrepasaban, para Karen que me introdujo al mundo del mate, para el Naju por abrirme la cuenta del comedor, para Pri y Sabi por el apoyo en momentos donde no todo fue de color rosa y por vivir mis alegrías/logros como propios.
 
 
-A Dios. Por todo lo que pasó y todo lo que se viene.
+A Dios por ser mi fuerza y dirección. Por todo lo que pasó y todo lo que se viene.
 
 
 
@@ -184,7 +184,7 @@ source("../Scripts/funciones.R")
 
 
 
-Todo lo que hoy la raza humana ingiere se deriva, en su mayoría, de la agricultura o de la ganadería, es decir, del sector agropecuario. Su crecimiento genera divisas, incrementa las productividades disminuyendo los precios de los alimentos y aumenta el empleo, todo esto contribuye al progreso de la sociedad. Por estas razones, el sector agropecuario es fundamental para sociedades consideradas no desarrolladas (Bula, 2020). En este sentido, si bien el sector es importante, en cada país se desenvuelve en distintas condiciones debido a diferencias en sus entornos económicos, financieros y climáticos. Por tal motivo, resulta de interés disponer de datos que permitan realizar comparaciones de distintas economías.
+Los alimentos que una persona consume, provienen de la agricultura o de la ganadería en su mayoría, es decir, del sector agropecuario. Su crecimiento genera divisas, incrementa las productividades disminuyendo los precios de los alimentos y aumenta el empleo, todo esto contribuye al progreso de la sociedad. Por estas razones, el sector agropecuario es fundamental para economías en desarrollo (Bula, 2020). En este sentido, si bien el sector es importante, en cada país se desenvuelve en distintas condiciones debido a diferencias en sus entornos económicos, financieros y climáticos. Por tal motivo, resulta de interés disponer de datos que permitan realizar comparaciones de distintas economías.
 
 
 
@@ -967,12 +967,12 @@ readxl::read_excel("Tablas/tabla_covs.xlsx") |>
 
 ## Base de datos construida
 
-Una vez que se obtuvieron todas las series de las universidades junto con las buscadas de forma independiente y realizadas las tareas inherentes al manejo de datos, se construyó la base de datos `base_construida.xlsx`, con el *software* R, que permitió realizar el análisis.
+Una vez que se obtuvieron todas las series de las universidades junto con las buscadas de forma independiente y realizadas las tareas inherentes al manejo de datos, se construyó la base de datos `base_construida.xlsx` que permitió realizar los análisis.
 
 
 La mencionada base cuenta con 126 observaciones y 28 variables, una corresponde a la fecha de cada observación, seis son los índices bajo estudio relevados por las universidades y las 21 restantes son las variables económicas. Excepto la fecha que es cualitativa ordinal, el resto de las variables son cuantitativas continuas. Las tres series argentinas son de periodicidad bimestral y quedan conformadas por 44 observaciones cada una en el período noviembre 2018 - enero 2026. Sin embargo, los tres indicadores norteamericanos son mensuales, y presentan 126 observaciones para el período octubre 2015 - marzo 2026, al igual que los índices económicos. 
 
-Dado que los análisis realizados en este documento son, en mayor parte, de carácter exploratorio, no fue necesario compatibilizar las periodicidades de las series. No obstante, el único análisis en toda la práctica profesional que sí requirió compatibilización, fue la comparación de la confianza del productor argentino y la del estadounidense. El criterio empleado en ese caso fue explicitado en una nota al pie de página en la @sec-analisis_biv. 
+Dado que los análisis realizados en este documento son, en mayor parte, de carácter exploratorio, no fue necesario compatibilizar las periodicidades de las series. No obstante, los análisis que sí requirieron compatibilización fueron: la comparación de la confianza del productor argentino y la del estadounidense y el estudio de las posibles relaciones entre el *Ag Barometer Austral* y las variables económicas. Los criterios empleados en cada caso fueron explicitados en la @sec-analisis_biv y en la @sec-vars_ec respectivamente. 
 
 
 
@@ -1976,7 +1976,7 @@ Según la evidencia disponible, se observan las mismas características que en e
 
 
 
-### Análisis de variables económicas
+### Análisis de variables económicas {#sec-vars_ec}
 
  
 
@@ -1986,8 +1986,12 @@ Estudiadas las relaciones entre los índices de las universidades, el interés s
 
 
 
-Se presentan gráficos que permitieron analizar la posible existencia de relaciones. Éstos tienen dos particularidades. La primera es que cada punto representa el *Ag Barometer* de un cierto mes y la variable en el mes anterior. Se decidió que esta es la forma que mejor representa la posible relación porque tanto el relevamiento del *Ag Barometer* como la publicación de los precios ocurren a principios de cada mes, de tal manera que los productores responden en base a los precios del mes anterior. Por ejemplo, si los productores son entrevistados a principios de septiembre para el relevamiento del *Ag Barometer*, la información de precios más reciente con la que cuentan es la publicada en septiembre correspondiente a los precios de agosto, ya que los datos de septiembre serían publicados en octubre. Por ende, la respuesta de los productores de cierto mes podría estar relacionada con los precios del mes anterior. La segunda particularidad está vinculada a la no estacionariedad de las series. Es muy común que variables económicas como tasas de interés, precios, etc, sean no estacionarias (Tsay, 2010, pp. 71-72). Además, el propio *Ag Barometer Austral* tampoco es estacionario como se probó en la @sec-univ_arg. En consecuencia, a la hora de intentar medir la asociación entre la confianza de los productores y estas variables, se podría estar obteniendo un alto valor de correlación, no porque las variables estén asociadas, sino debido a la fuerte estructura de autocorrelación de las series (Cryer-Chan, 2008). A los fines de responder al objetivo exploratorio y homogeneizar el tratamiento, se decidió aplicar pre-blanqueo sistemáticamente a las series antes de analizar las posibles asociaciones.
+Se presentan gráficos que permitieron analizar la posible existencia de relaciones. Éstos tienen dos particularidades. La primera es que cada punto representa el *Ag Barometer* de un cierto mes y la variable en el mes anterior. Se decidió que esta es la forma que mejor representa la posible relación porque tanto el relevamiento del *Ag Barometer* como la publicación de los precios ocurren a principios de cada mes, de tal manera que los productores responden en base a los precios del mes anterior. Por ejemplo, si los productores son entrevistados a principios de septiembre para el relevamiento del *Ag Barometer*, la información de precios más reciente con la que cuentan es la publicada en septiembre correspondiente a los precios de agosto, ya que los datos de septiembre serían publicados en octubre. Por ende, la respuesta de los productores de cierto mes podría estar relacionada con los precios del mes anterior[^compatibilizacion2]. La segunda particularidad está vinculada a la no estacionariedad de las series. Es muy común que variables económicas como tasas de interés, precios, etc, sean no estacionarias (Tsay, 2010, pp. 71-72). Además, el propio *Ag Barometer Austral* tampoco es estacionario como se probó en la @sec-univ_arg. En consecuencia, a la hora de intentar medir la asociación entre la confianza de los productores y estas variables, se podría estar obteniendo un alto valor de correlación, no porque las variables estén asociadas, sino debido a la fuerte estructura de autocorrelación de las series (Cryer-Chan, 2008). A los fines de responder al objetivo exploratorio y homogeneizar el tratamiento, se decidió aplicar pre-blanqueo sistemáticamente a las series antes de analizar las posibles asociaciones.
 
+
+
+
+[^compatibilizacion2]: Para estudiar las posibles relaciones entre las series mediante las técnicas empleadas, es necesario que todas tengan la misma periodicidad y longitud. Dado que el *Ag Barometer Austral* tiene periodicidad bimestral y abarca el período noviembre 2018 - enero 2026, mientras que las variables económicas son mensuales y abarcan el período octubre 2015 - marzo 2026, se recortaron estas últimas para compatibilizar su periodicidad a la del mencionado indicador, conservando para cada medición del *Ag Barometer Austral* únicamente la observación del mes inmediatamente anterior. De este modo, sólo se tuvo en cuenta el 34.92% de los datos en el período octubre 2018 - diciembre 2025 para todas las variables económicas. Se utilizó este recurso de compatibilización de periodicidades porque es el más pragmático a los fines de poder estudiar las posibles asociaciones.
 
 
 
