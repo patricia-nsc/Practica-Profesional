@@ -2127,7 +2127,150 @@ correlaciones_preblanqueadas(
 
 
 
-Tal como puede observarse en la @fig-commodities_arg y en la @fig-commodities_usa, las asociaciones con los precios son débiles. Esto significa que según los datos disponibles y el enfoque exploratorio utilizado, no se observa evidencia de relación lineal entre el *Ag Barometer* y los precios de producción o con los insumos. Ante estos resultados, se propone incorporar al análisis un segundo conjunto de variables de índole financiera, actividad y de confianza general.
+Tal como puede observarse en la @fig-commodities_arg y en la @fig-commodities_usa, las asociaciones con los precios son débiles. Esto significa que según los datos disponibles y el enfoque exploratorio utilizado, no se observa evidencia de relación lineal entre el *Ag Barometer* y los precios de producción o con los insumos. 
+
+
+De todas maneras, dado que al productor podría interesarle más su margen que el nivel de cada precio por separado, también se intentó explorar las relaciones producto-insumo: Soja/Urea, Maíz/Urea y Trigo/Urea que son variables cercanas a la rentabilidad percibida. 
+
+
+
+
+
+<!-- FIGURA ARG -->
+
+
+```{r}
+d_completo_arg <- d |>
+  select(Fecha, `Ag Barometer Austral`,
+         Soja, Maiz, `Trigo SRW`, `Trigo HRW`,
+         Urea) |> 
+  mutate(
+    # transformo a numericas
+    across(c(Soja, Maiz, `Trigo SRW`, `Trigo HRW`, Urea), as.numeric),
+    # creo los vairables margen
+    `Soja/Urea` = Soja / Urea,
+    `Maiz/Urea` = Maiz / Urea,
+    `Trigo SRW/Urea` = `Trigo SRW` / Urea,
+    `Trigo HRW/Urea` = `Trigo HRW` / Urea
+  ) |> 
+  # hechas las tranformaciones (vars margen), saco als vars
+  select(
+    -Soja, -Maiz, -`Trigo SRW`, -`Trigo HRW`, -Urea
+  ) 
+
+d_completo_arg <- d_completo_arg |> 
+  # muevo las X una fila abajo
+  mutate(across(3:ncol(d_completo_arg), \(x) lag(x, 1))) |>
+  filter(!is.na(`Ag Barometer Austral`)) |> 
+  mutate(across(2:ncol(d_completo_arg), as.numeric))
+
+
+cors_arg <- cor(d_completo_arg[, 3:ncol(d_completo_arg)], 
+            d_completo_arg[["Ag Barometer Austral"]], 
+            use = "pairwise.complete.obs",
+            method = "pearson")
+
+df_cor_arg <- tibble(
+  variable = rownames(cors_arg),
+  r        = cors_arg[, 1]
+) |> 
+  arrange(r) |>
+  mutate(
+    variable  = factor(variable, levels = variable)
+  )
+
+df_cor_arg$variable <- factor(df_cor_arg$variable, levels = df_cor_arg$variable)
+```
+
+
+
+```{r}
+#| label: fig-margen_arg
+#| fig-cap: "Correlaciones entre el *Ag Barometer Austral* y el margen percibido pre-blanqueados"
+#| fig-width: 6
+#| fig-height: 2
+
+## scatter AgB(t) vs covariables(t-1)
+
+correlaciones_preblanqueadas(
+  df = d_completo_arg, 
+  y_col = "Ag Barometer Austral", 
+  x_cols = names(d_completo_arg)[3:ncol(d_completo_arg)],
+  fuente = 'Fuente: Elaboración propia en base a datos de la Universidad Austral'
+)
+```
+
+
+
+
+<!-- FIGURA USA -->
+
+```{r}
+d_completo_eeuu <- d |>
+  select(Fecha, `Ag Economy Barometer`,
+         Soja, Maiz, `Trigo SRW`, `Trigo HRW`,
+         Urea) |> 
+  mutate(
+    # transformo a numericas
+    across(c(Soja, Maiz, `Trigo SRW`, `Trigo HRW`, Urea), as.numeric),
+    # creo los vairables margen
+    `Soja/Urea` = Soja / Urea,
+    `Maiz/Urea` = Maiz / Urea,
+    `Trigo SRW/Urea` = `Trigo SRW` / Urea,
+    `Trigo HRW/Urea` = `Trigo HRW` / Urea
+  ) |> 
+  # hechas las tranformaciones (vars margen), saco als vars
+  select(
+    -Soja, -Maiz, -`Trigo SRW`, -`Trigo HRW`, -Urea
+  ) 
+
+d_completo_eeuu <- d_completo_eeuu |>  
+  # muevo las X una fila abajo
+  mutate(across(3:ncol(d_completo_eeuu), \(x) lag(x, 1))) |>
+  filter(!is.na(`Ag Economy Barometer`)) |> 
+  mutate(across(2:ncol(d_completo_eeuu), as.numeric))
+
+
+cors_eeuu <- cor(d_completo_eeuu[, 3:ncol(d_completo_eeuu)], 
+            d_completo_eeuu[["Ag Economy Barometer"]], 
+            use = "pairwise.complete.obs",
+            method = "pearson")
+
+df_cor_eeuu <- tibble(
+  variable = rownames(cors_eeuu),
+  r        = cors_eeuu[, 1]
+) |> 
+  arrange(r) |>
+  mutate(
+    variable  = factor(variable, levels = variable)
+  )
+
+df_cor_eeuu$variable <- factor(df_cor_eeuu$variable, levels = df_cor_eeuu$variable)
+```
+
+
+
+```{r}
+#| label: fig-margen_usa
+#| fig-cap: "Correlaciones entre el *Ag Economy Barometer* y el margen percibido pre-blanqueados"
+#| fig-width: 6
+#| fig-height: 2
+
+## scatter AgB(t) vs covariables(t-1)
+
+correlaciones_preblanqueadas(
+  df = d_completo_eeuu, 
+  y_col = "Ag Economy Barometer", 
+  x_cols = names(d_completo_eeuu)[3:ncol(d_completo_eeuu)],
+  fuente = 'Fuente: Elaboración propia en base a datos de la Universidad Purdue'
+)
+```
+
+
+
+
+
+Según este enfoque descriptivo y teniendo en cuenta los datos hasta el momento, contrariamente a la creencia, el humor del productor no parece estar asociado a variables relacionadas a su rentabilidad (@fig-margen_arg y @fig-margen_usa). Ante estos resultados, se propone incorporar al análisis un segundo conjunto de variables de índole financiera, actividad y de confianza general.
 
 
 Las primeras son las cotizaciones de los *Federal Funds Rate* y de los Bonos de tesoro a dos y diez años. Una suba en estas tasas de interés de referencia ya sea de corto (*Federal Funds Rate* y Bono a dos años) o largo plazo (Bono a diez años) significaría un mayor costo de financiación, lo que podría implicar una baja en la confianza del productor.
