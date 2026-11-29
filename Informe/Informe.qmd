@@ -2006,16 +2006,10 @@ Se presentan gráficos que permitieron analizar la posible existencia de relacio
 
 d_completo_arg <- d |>
   select( 
-    # saco los otros 5 indices, solo dejo el agb austral
-         -`Condiciones presentes Arg`, 
-         -`Expectativas futuras Arg`,
-         -`Ag Economy Barometer`, 
-         -`Condiciones presentes EEUU`,
-         -`Expectativas futuras EEUU`,
-    # saco las q no son commodities
-         -FEFundsRate, -`Bono 2`, -`Bono 10`, -`ICC Di Tella`,
-         -`ICC Michigan`, -NASDAQ, -`Dow Jones`, -IACA
-        ) 
+        `Ag Barometer Austral`,
+        Fecha,
+        `Petroleo Brent`, `Petroleo WTI`, `Gas Natural EEUU`,
+        `Gas Natural Europa`, Soja, Maiz, Sorgo, `Trigo SRW`,                `Trigo HRW`, Carne, Cerdo, Pollo, Urea)
 
 d_completo_arg <- d_completo_arg |> 
   # muevo las X una fila abajo
@@ -2067,16 +2061,11 @@ correlaciones_preblanqueadas(
 
 ```{r}
 d_completo_eeuu <- d |>
-  select( 
-    # saco los otros 5 indices, solo dejo el agb purdue
-         -`Ag Barometer Austral`,
-         -`Condiciones presentes Arg`, 
-         -`Expectativas futuras Arg`,
-         -`Condiciones presentes EEUU`,
-         -`Expectativas futuras EEUU`,
-    # saco las q no son commodities
-         -FEFundsRate, -`Bono 2`, -`Bono 10`, -`ICC Di Tella`,
-         -`ICC Michigan`, -NASDAQ, -`Dow Jones`, -IACA
+  select(
+        `Ag Economy Barometer`,
+        Fecha,
+        `Petroleo Brent`, `Petroleo WTI`, `Gas Natural EEUU`,
+        `Gas Natural Europa`, Soja, Maiz, Sorgo, `Trigo SRW`,            `Trigo HRW`, Carne, Cerdo, Pollo, Urea
         ) 
 
 d_completo_eeuu <- d_completo_eeuu |> 
@@ -2141,7 +2130,8 @@ De todas maneras, dado que al productor podría interesarle más su margen que e
 
 ```{r}
 d_completo_arg <- d |>
-  select(Fecha, `Ag Barometer Austral`,
+  select(Fecha, 
+         `Ag Barometer Austral`,
          Soja, Maiz, `Trigo SRW`, `Trigo HRW`,
          Urea) |> 
   mutate(
@@ -2207,7 +2197,8 @@ correlaciones_preblanqueadas(
 
 ```{r}
 d_completo_eeuu <- d |>
-  select(Fecha, `Ag Economy Barometer`,
+  select(Fecha, 
+         `Ag Economy Barometer`,
          Soja, Maiz, `Trigo SRW`, `Trigo HRW`,
          Urea) |> 
   mutate(
@@ -2297,19 +2288,10 @@ A continuación se presentan figuras con las mismas particularidades anteriormen
 
 ```{r}
 d_completo_arg <- d |>
-  select( 
-    # saco los otros 5 indices, solo dejo el agb austral
-         -`Condiciones presentes Arg`, 
-         -`Expectativas futuras Arg`,
-         -`Ag Economy Barometer`, 
-         -`Condiciones presentes EEUU`,
-         -`Expectativas futuras EEUU`,
-    # saco commodities y el icc michigan
-         -`ICC Michigan`,
-         -`Petroleo Brent`, -`Petroleo WTI`, 
-         -`Gas Natural EEUU`, -`Gas Natural Europa`, -Soja, -Maiz, -Sorgo,
-         -`Trigo SRW`, -`Trigo HRW`, -Carne, -Cerdo, -Pollo, -Urea
-        ) 
+  select( Fecha,
+          `Ag Barometer Austral`,
+          FEFundsRate, `Bono 2`, `Bono 10`, `ICC Di Tella`,
+          NASDAQ, `Dow Jones`, IACA) 
 
 d_completo_arg <- d_completo_arg |> 
   # muevo las X una fila abajo
@@ -2342,7 +2324,8 @@ df_cor_arg$variable <- factor(df_cor_arg$variable, levels = df_cor_arg$variable)
 ```{r}
 #| label: fig-vars_economicas_arg
 #| fig-cap: "Correlaciones entre el *Ag Barometer Austral* y otras variables económicas pre-blanqueadas"
-
+#| fig-width: 6
+#| fig-height: 3.5
 
 ## Scatter AgB(t) vs covariables(t-1)
 
@@ -2360,20 +2343,10 @@ correlaciones_preblanqueadas(
 
 ```{r}
 d_completo_eeuu <- d |>
-  select( 
-    # saco los otros 5 indices, solo dejo el agb purdue
-         -`Ag Barometer Austral`,
-         -`Condiciones presentes Arg`, 
-         -`Expectativas futuras Arg`,
-         -`Condiciones presentes EEUU`,
-         -`Expectativas futuras EEUU`,
-    # saco commodities y el icc di tella, iaca
-         -`ICC Di Tella`,
-         -IACA,
-         -`Petroleo Brent`, -`Petroleo WTI`, 
-         -`Gas Natural EEUU`, -`Gas Natural Europa`, -Soja, -Maiz, -Sorgo,
-         -`Trigo SRW`, -`Trigo HRW`, -Carne, -Cerdo, -Pollo, -Urea
-        ) 
+  select(Fecha,
+          `Ag Economy Barometer`,
+          FEFundsRate, `Bono 2`, `Bono 10`, `ICC Di Tella`,
+          NASDAQ, `Dow Jones`, IACA) 
 
 d_completo_eeuu <- d_completo_eeuu |> 
   # muevo las X una fila abajo
@@ -2403,6 +2376,8 @@ df_cor_eeuu$variable <- factor(df_cor_eeuu$variable, levels = df_cor_eeuu$variab
 ```{r}
 #| label: fig-vars_economicas_usa
 #| fig-cap: "Correlaciones entre el *Ag Economy Barometer* y otras variables económicas pre-blanqueadas"
+#| fig-width: 6
+#| fig-height: 3.5
 
 ## Scatter AgB(t) vs covariables(t-1)
 
