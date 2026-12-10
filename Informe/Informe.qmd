@@ -188,7 +188,7 @@ Los alimentos que una persona consume, provienen de la agricultura o de la ganad
 
 
 
-El Centro de Agronegocios y Alimentos (CEAg) de la Universidad Austral sede Rosario desarrolla un índice denominado *Ag Barometer Austral* que mide la confianza de los productores agropecuarios argentinos. Se desarrolla de manera bimestral a partir de encuestas estructuradas a productores representativos del sector, permitiendo analizar la evolución de sus percepciones sobre la situación actual, expectativas futuras e intenciones de inversión a través del tiempo. Este indicador es desarrollado en colaboración metodológica con la Universidad de *Purdue* (Estados Unidos) desde 2018.
+El Centro de Agronegocios y Alimentos (CEAg) de la Universidad Austral sede Rosario desarrolla un índice denominado *Ag Barometer Austral* que mide la confianza de los productores agropecuarios argentinos. Se desarrolla de manera bimestral a partir de encuestas estructuradas a productores representativos del sector, permitiendo analizar la evolución de sus percepciones sobre la situación actual, expectativas futuras e intenciones de inversión a través del tiempo. Este indicador es desarrollado en colaboración metodológica con la Universidad *Purdue* (Estados Unidos) desde 2018.
 
 
 
@@ -198,7 +198,7 @@ El mencionado CEAg es una entidad especializada y de alto nivel académico cuya 
 
 
 
-En Estados Unidos se reporta un índice similar conocido como *Ag Economy Barometer*. Es elaborado por la Universidad de *Purdue* desde 2015 y mide mensualmente la confianza de los productores estadounidenses. Representa un referente global en la medición de las percepciones y expectativas de los productores agropecuarios, lo que permite realizar comparaciones entre economías con diferentes niveles de estabilidad macroeconómica e institucional.
+En Estados Unidos se reporta un índice similar conocido como *Ag Economy Barometer*. Es elaborado por la Universidad *Purdue* desde 2015 y mide mensualmente la confianza de los productores estadounidenses. Representa un referente global en la medición de las percepciones y expectativas de los productores agropecuarios, lo que permite realizar comparaciones entre economías con diferentes niveles de estabilidad macroeconómica e institucional.
 
 
 En este contexto, el propósito general de este trabajo es presentar, desde un enfoque exploratorio, un análisis comparativo de la confianza agropecuaria de Argentina y Estados Unidos (*Ag Barometer*), estudiando los aspectos de su evolución temporal, la posible relación entre ambos índices y los fenómenos a los que está asociado.
@@ -261,7 +261,7 @@ La población está conformada por productores de la Pampa Húmeda abarcando las
 
 
 
-Se realizó un muestreo estratificado de productores teniendo en cuenta datos del INDEC y *Map of Ag*. Se detallan los estratos de productores en cuanto a su producción:
+Se realizó un muestreo estratificado de productores teniendo en cuenta datos del INDEC y *Map of Agriculture*. Se detallan los estratos de productores en cuanto a su producción:
 
 -   50% de los encuestados con un valor bruto de producción entre USD 200,000 y USD 399,000 al año
 -   30% de los encuestados con valor bruto de producción entre USD 400,000 y USD 999,999 al año
@@ -331,14 +331,14 @@ Expectativas futuras & $Q_2$, $Q_3$, $Q_4$ & Percepciones futuras \\
 
 
 
-Si bien los dos índices, *Ag Barometer Austral* y *Ag Economy Barometer*, comparten el objetivo de medir la confianza de los productores de cada país, presentan similitudes y diferencias. Por ejemplo, una diferencia entre ellos es la extensión de sus series temporales: la primera observación del *Ag Economy Barometer* corresponde a octubre de 2015, mientras que la del *Ag Barometer Austral* corresponde a octubre de 2018. Esto evidencia que el estudio de medir el sentimiento de los productores comenzó originalmente en la Universidad de *Purdue*.
+Si bien los dos índices, *Ag Barometer Austral* y *Ag Economy Barometer*, comparten el objetivo de medir la confianza de los productores de cada país, presentan similitudes y diferencias. Por ejemplo, una diferencia entre ellos es la extensión de sus series temporales: la primera observación del *Ag Economy Barometer* corresponde a octubre de 2015, mientras que la del *Ag Barometer Austral* corresponde a octubre de 2018. Esto evidencia que el estudio de medir el sentimiento de los productores comenzó originalmente en la Universidad *Purdue*.
 
 
 
 
 
 
-En el caso del índice estadounidense, la población está compuesta por productores cuyo valor bruto de producción es mayor o igual a USD 500,000; donde un 53% producen soja, un 14% maíz, un 3% algodón, un 19% ganadería vacuna, un 5% tambo y un 6% ganadería porcina. Al igual que en el caso del *Ag Barometer Austral* estos porcentajes representan mínimos.
+En el caso del índice estadounidense, la población está compuesta por productores cuyo valor bruto de producción es mayor o igual a USD 500,000; donde un 53% producen soja, un 19% ganadería vacuna, un 14% maíz, un 6% ganadería porcina, un 5% tambo y un 3% algodón. Al igual que en el caso del *Ag Barometer Austral* estos porcentajes representan mínimos.
 
 
 
@@ -375,7 +375,7 @@ Es decir que el valor del *Ag Economy Barometer* para un mes dado, se calcula si
 
 En Estados Unidos también se calculan los indicadores Condiciones presentes y Expectativas futuras, utilizando la misma forma de cálculo que para el *Ag Economy Barometer*, cada uno a partir de las preguntas de la @tbl-preguntas_agb. 
 
-En la Universidad de *Purdue* también construyen, aparte de los tres índices ya mencionados, el indicador "Inversión del capital agrícola" en base a la quinta pregunta ($Q_5$). Sin embargo no fue tenido en cuenta en el trabajo por no ser relevado a nivel local.
+En la Universidad *Purdue* también construyen, aparte de los tres índices ya mencionados, el indicador "Inversión del capital agrícola" en base a la quinta pregunta ($Q_5$). Sin embargo no fue tenido en cuenta en el trabajo por no ser relevado a nivel local.
 
 
 \newpage

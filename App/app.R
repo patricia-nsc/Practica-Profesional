@@ -116,8 +116,14 @@ niveles_preguntas <- list(
   Q5 = c("Es un mal momento", "Es un buen momento")
 )
 
-# Texto de la fuente (el mismo que usa el gráfico de la serie)
-texto_fuente <- "Fuente: Elaboración en base a datos de la Universidad Austral"
+# Títulos de cada pregunta: se usan tanto en las tarjetas como en los PNG que se descargan
+titulos_preguntas <- list(
+  Q1 = "¿Cómo está su operación financiera con respecto al año anterior?",
+  Q2 = "De acá a un año: ¿cómo va a estar su explotación financiera?",
+  Q3 = "Financieramente hablando ¿Cómo considera que serán los próximos meses en la economía agropecuaria?",
+  Q4 = "En los próximos 5 años, ¿cómo cree que será la situación del sector agropecuario?",
+  Q5 = "¿Cree que hoy es un buen o mal momento para realizar inversiones importantes?"
+)
 
 # Categorías que entran en el score de cada pregunta:
 # SCORE = % favorables - % desfavorables + 100
@@ -165,6 +171,7 @@ texto_score <- function(datos, id) {
 
 # Donut estático en ggplot (se usa para la descarga en PNG):
 # porcentaje adentro, referencias abajo
+# El título (largo) se parte en varias líneas y se achica un poco para que entre completo
 donut_ggplot <- function(df, titulo, score_txt = NULL) {
   ggplot(df, aes(x = 2, y = n, fill = cat)) +
     geom_col(width = 1, color = "white") +
@@ -174,16 +181,13 @@ donut_ggplot <- function(df, titulo, score_txt = NULL) {
     coord_polar(theta = "y") +
     xlim(0.5, 2.5) +
     scale_fill_manual(values = colores_graficos_dona, name = NULL) +
-    labs(title = titulo, subtitle = score_txt, caption = texto_fuente) +
+    labs(title = str_wrap(titulo, width = 48), subtitle = score_txt) +
     theme_void() +
     theme(legend.position = "bottom",
           legend.text = element_text(size = 12, color = color_texto_dona),
-          plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
+          plot.title = element_text(face = "bold", size = 14, hjust = 0.5),
           plot.subtitle = element_text(size = 12, color = "#8A8D91", hjust = 0.5,
                                        margin = margin(t = 4, b = 6)),
-          plot.caption = element_text(size = 9, color = "#333333", hjust = 0,
-                                      margin = margin(t = 10)),
-          plot.caption.position = "plot",
           plot.margin = margin(10, 10, 10, 10))
 }
 
@@ -255,24 +259,21 @@ donut_plotly <- function(df) {
 }
 
 # Tarjeta de una pregunta (mismo estilo que las tarjetas de variaciones)
+# El título es más largo que antes, por eso la letra es un poco más chica
 tarjeta_pregunta <- function(id, titulo) {
   div(
     class = "card-sutil",
     div(
       style = "display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;",
       div(class = "card-title-custom",
-          style = "margin-bottom: 0; border-bottom: none; padding-bottom: 0;", titulo),
+          style = "margin-bottom: 0; border-bottom: none; padding-bottom: 0; font-size: 0.95rem; line-height: 1.35; flex: 1; padding-right: 10px;",
+          titulo),
       downloadButton(paste0("descargar_", id), "",
                      class = "btn btn-sm btn-outline-secondary", title = "Descargar")
     ),
     # Score: alineado con el título, más chico y más claro
     uiOutput(paste0("score_", id)),
-    plotlyOutput(paste0("grafico_", id), height = "400px"),
-    # Fuente al pie de la tarjeta (mismo estilo que en el gráfico de la serie)
-    div(
-      style = "text-align: left; margin-top: 10px; font-size: 0.85rem; color: #333333; line-height: 1.4;",
-      texto_fuente
-    )
+    plotlyOutput(paste0("grafico_", id), height = "400px")
   )
 }
 
@@ -285,9 +286,15 @@ tarjeta_pregunta <- function(id, titulo) {
 ####################################################
 
 ui <- page_navbar(
-  # Logo a la izquierda; el título y el logo del Ag Barometer van a la derecha vía JS (ver footer)
-  title = tags$img(src = "logo_dir/logo_austral_ceag_transparente.png", height = "44px",
-                   style = "background: transparent;"),
+  # De izquierda a derecha: logo del Ag Barometer + "Ag Barometer Austral" (acá),
+  # las dos pestañas, y el logo del CEAg bien a la derecha (vía JS, ver footer)
+  title = div(
+    class = "navbar-marca",
+    tags$img(src = "logo_dir/logo_agbarometer_blanco.png", height = "38px",
+             style = "background: transparent;"),
+    tags$span(style = "font-weight: bold; letter-spacing: 0.5px; color: white; font-size: 1.25rem; margin-left: 10px;",
+              "Ag Barometer Austral")
+  ),
   window_title = "Ag Barometer Austral",
   bg = "#7D212B",
   theme = bs_theme(
@@ -306,6 +313,43 @@ ui <- page_navbar(
         width: 100% !important;
         z-index: 1030 !important;
         box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      }
+      /* Banda de arriba: todo en una sola línea y centrado verticalmente,
+         así el grosor lo define solo el logo del CEAg (44px), igual que antes */
+      .navbar .container-fluid,
+      .navbar > .container {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+      }
+      .navbar .navbar-brand {
+        display: flex !important;
+        align-items: center !important;
+        align-self: center !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        line-height: 1 !important;
+      }
+      .navbar .navbar-marca {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+      }
+      .navbar .navbar-marca img,
+      .navbar .navbar-titulo-derecha img {
+        display: block;
+      }
+      .navbar .navbar-collapse {
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+      }
+      .navbar .navbar-nav {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
       }
       /* Fondo general */
       body {
@@ -502,6 +546,14 @@ ui <- page_navbar(
       .texto-bienvenida p {
         margin-bottom: 12px;
       }
+      /* Subtítulos de la pestaña Bienvenida: bordó y negrita */
+      .titulo-bienvenida {
+        color: #7D212B;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-top: 22px;
+        margin-bottom: 8px;
+      }
       /* Filtro de período: el inicio queda fijo, se oculta su punto para que no parezca movible */
       #selector_rango_fechas_ui .irs-handle.from {
         display: none !important;
@@ -530,16 +582,18 @@ ui <- page_navbar(
     "))
   ),
   
-  # Título + logo del Ag Barometer a la derecha de la barra (mismo alto que el logo de la izquierda, no agranda la banda)
+  # Logo del CEAg a la derecha de la barra, después de las pestañas
+  # (mismo alto que tenía a la izquierda, no agranda la banda)
   footer = tags$script(HTML("
     $(document).ready(function() {
-      var tituloHtml = '<div class=\"navbar-titulo-derecha\"><span style=\"font-weight: bold; letter-spacing: 0.5px; color: white; font-size: 1.25rem;\">Ag Barometer Austral</span><img src=\"logo_dir/logo_agbarometer_blanco.png\" height=\"38px\" style=\"margin-left: 10px; background: transparent;\"></div>';
-      $('.navbar-nav').last().after(tituloHtml);
+      var logoHtml = '<div class=\"navbar-titulo-derecha\"><img src=\"logo_dir/logo_austral_ceag_transparente.png\" height=\"44px\" style=\"background: transparent;\"></div>';
+      $('.navbar-nav').last().after(logoHtml);
     });
   ")),
   
   # ------------------------------------------------------------- #
   # PESTAÑA 1: bienvenida (texto directamente sobre el lienzo, sin tarjeta)
+  # Las palabras en inglés (Ag Barometer Austral, Map of Agriculture, score, link) van en cursiva
   # ------------------------------------------------------------- #
   nav_panel(
     title = "Bienvenida",
@@ -551,21 +605,35 @@ ui <- page_navbar(
           div(
             class = "texto-bienvenida",
             style = "font-size: 1.05rem; line-height: 1.75; color: #222222; text-align: justify;",
+            
+            div(class = "titulo-bienvenida", style = "margin-top: 0;",
+                "Presentación del ", tags$em("Ag Barometer Austral")),
             p("El ", tags$em("Ag Barometer Austral"), " es un índice que elabora el Centro de Agronegocios y Alimentos de la Universidad Austral (CEAg). El mismo proporciona bimestralmente medidas nacionales sobre las percepciones del sector agropecuario en la Argentina que muestran la evolución de su confianza a lo largo del año."),
             div(
               style = "text-align: center; margin: 25px 0;",
               tags$img(src = "logo_dir/logo_agbarometer_color.png", style = "height: 110px !important; width: auto;")
             ),
-            p("El relevamiento recoge las respuestas de encuestas a 400 productores, cuyo valor bruto de producción es igual o mayor a USD 200.000 y es realizada por Map of Agriculture."),
-            p("La muestra se ha estratificado basada en datos de INDEC y Map of Agriculture, para que los resultados representen correctamente el universo total."),
-            p("En cada relevamiento se efectúan las siguientes cinco preguntas fijas a los productores:"),
-            p(tags$b("Pregunta 1:"), " ¿Ud. diría que su operación actualmente está mejor, peor o igual financieramente con respecto a un año atrás?"),
-            p(tags$b("Pregunta 2:"), " Mirando hacia adelante: de acá a un año ¿considera que su explotación estará mejor, peor o igual financieramente?"),
-            p(tags$b("Pregunta 3:"), " Pensando ahora en la economía agropecuaria en general ¿considera que los próximos meses serán: buenos tiempos hablando financieramente o malos tiempos?"),
-            p(tags$b("Pregunta 4:"), " Mirando hacia adelante ¿qué situación diría que es más probable, el sector agropecuario argentino en los próximos 5 años, tendrá mayormente buenos tiempos o mayormente malos tiempos?"),
-            p(tags$b("Pregunta 5:"), " Pensando en inversiones importantes – como maquinaria, compra de tierras, cabezas de ganado, capacidad de almacenamiento, bioenergía- en general ¿Ud. considera que hoy es un buen momento o mal momento para realizar inversiones?"),
+            
+            div(class = "titulo-bienvenida", "Universo"),
+            p("La población está conformada por productores de la Pampa Húmeda abarcando las provincias de Buenos Aires, Córdoba, Entre Ríos y Santa Fe; cuyo valor bruto de producción es mayor o igual a USD 200,000; donde un 45% producen soja, un 21% maíz, un 16% ganadería vacuna, un 7% trigo, un 7% tambo y un 4% girasol."),
+            
+            div(class = "titulo-bienvenida", "Estratificación"),
+            p("Se realizó un muestreo estratificado de productores teniendo en cuenta datos del INDEC y ", tags$em("Map of Agriculture"), ". Se detallan los estratos de productores en cuanto a su producción anual:"),
+            tags$ul(
+              style = "margin-bottom: 12px;",
+              tags$li("50% de los encuestados con un valor bruto de producción entre USD 200,000 y USD 399,000."),
+              tags$li("30% de los encuestados con valor bruto de producción entre USD 400,000 y USD 999,999."),
+              tags$li("20% de los encuestados con un valor bruto de producción mayor o igual a USD 1,000,000.")
+            ),
+            
+            div(class = "titulo-bienvenida", "Construcción del índice"),
+            p("Teniendo en cuenta las 5 preguntas fijas que se efectúan en todas las ediciones, el primer paso en el cómputo del ", tags$em("Ag Barometer Austral"), " es el cálculo de un ", tags$em("score"), " para cada pregunta. Esta medida se obtiene en base al porcentaje de respuestas favorables, menos el porcentaje de respuestas desfavorables, más 100."),
+            p("Esto da a cada ", tags$em("score"), " un rango potencial de puntajes de 0 a 200. Cuando las respuestas obtienen 100 puntos porcentuales favorables, el índice es de 200. Cuando las respuestas obtienen 0 puntos favorables, el índice es cero."),
+            p("El 100 indica un punto neutro: valores por encima de 100 expresan percepciones positivas, valores por debajo de 100 expresan percepciones negativas."),
+            p("El valor final del índice resulta del promedio simple del resultado de las cinco preguntas individuales."),
+            
             p("Para más información acerca del relevamiento, consultar el siguiente ",
-              tags$a("link",
+              tags$a(tags$em("link"),
                      href = "https://www.austral.edu.ar/rosario/agronegocios/investigacion-y-transferencia/barometer/",
                      target = "_blank",
                      style = "color: #7D212B; font-weight: 600;"),
@@ -666,20 +734,7 @@ ui <- page_navbar(
           div(class = "card-title-custom", "Opciones de gráfico"),
           checkboxGroupInput("series_sel", "Seleccionar Series:",
                              choices = c("Ag Barometer Austral", "Condiciones presentes", "Expectativas futuras"),
-                             selected = "Ag Barometer Austral"),
-          
-          conditionalPanel(
-            condition = "input.series_sel.includes('Ag Barometer Austral')",
-            textInput("color_ag", "Color Ag Barometer Austral:", value = "#8FB933")
-          ),
-          conditionalPanel(
-            condition = "input.series_sel.includes('Condiciones presentes')",
-            textInput("color_cond", "Color Condiciones Presentes:", value = "#C7DC99")
-          ),
-          conditionalPanel(
-            condition = "input.series_sel.includes('Expectativas futuras')",
-            textInput("color_exp", "Color Expectativas Futuras:", value = "#567E00")
-          )
+                             selected = "Ag Barometer Austral")
         )
       ),
       column(
@@ -694,23 +749,19 @@ ui <- page_navbar(
               downloadButton("btn_descargar_grafico", "", class = "btn btn-sm btn-outline-secondary", title = "Descargar")
             )
           ),
-          plotlyOutput("grafico_evolucion", height = "500px"),
-          div(
-            style = "text-align: left; margin-top: 15px; font-size: 0.85rem; color: #333333; line-height: 1.4;",
-            uiOutput("referencias_UI")
-          )
+          plotlyOutput("grafico_evolucion", height = "500px")
         )
       )
     ),
     
     # ----------------------------------------------------------- #
-    # RESULTADOS DE LAS PREGUNTAS
+    # DISTRIBUCIÓN DE LAS RESPUESTAS DE LOS PRODUCTORES
     # (todo dentro de una columna de 10/12 para que las tarjetas queden más chicas y con más margen)
     # ----------------------------------------------------------- #
     fluidRow(
       column(
         width = 12,
-        div(class = "section-title-clean", "Resultados")
+        div(class = "section-title-clean", "Distribución de las respuestas de los productores")
       )
     ),
     
@@ -719,17 +770,17 @@ ui <- page_navbar(
         width = 10, offset = 1,
         # Preguntas 1 y 2
         fluidRow(
-          column(width = 6, tarjeta_pregunta("Q1", "Pregunta 1")),
-          column(width = 6, tarjeta_pregunta("Q2", "Pregunta 2"))
+          column(width = 6, tarjeta_pregunta("Q1", titulos_preguntas[["Q1"]])),
+          column(width = 6, tarjeta_pregunta("Q2", titulos_preguntas[["Q2"]]))
         ),
         # Preguntas 3 y 4
         fluidRow(
-          column(width = 6, tarjeta_pregunta("Q3", "Pregunta 3")),
-          column(width = 6, tarjeta_pregunta("Q4", "Pregunta 4"))
+          column(width = 6, tarjeta_pregunta("Q3", titulos_preguntas[["Q3"]])),
+          column(width = 6, tarjeta_pregunta("Q4", titulos_preguntas[["Q4"]]))
         ),
         # Pregunta 5 (centrada)
         fluidRow(
-          column(width = 6, offset = 3, tarjeta_pregunta("Q5", "Pregunta 5"))
+          column(width = 6, offset = 3, tarjeta_pregunta("Q5", titulos_preguntas[["Q5"]]))
         )
       )
     )
@@ -892,12 +943,14 @@ server <- function(input, output, session) {
       ancho_sombreado = 0,
       tiempo_col = Bimestre,
       series_seleccionadas = input$series_sel,
+      # Colores fijos (ya no se pueden cambiar desde la app)
       colores_series = c(
-        "Ag Barometer Austral" = input$color_ag,
-        "Condiciones presentes" = input$color_cond,
-        "Expectativas futuras" = input$color_exp
+        "Ag Barometer Austral" = "#8FB933",
+        "Condiciones presentes" = "#C7DC99",
+        "Expectativas futuras" = "#567E00"
       ),
-      fuente = "Fuente: Elaboración en base a datos de la Universidad Austral"
+      # Sin leyenda de fuente en el gráfico
+      fuente = ""
     )
   }
   
@@ -919,10 +972,6 @@ server <- function(input, output, session) {
   
   output$grafico_evolucion <- renderPlotly({
     objeto_grafico_reactivo()
-  })
-  
-  output$referencias_UI <- renderUI({
-    HTML("Fuente: Elaboración en base a datos de la Universidad Austral")
   })
   
   # ----------------------------------------------------------- #
@@ -964,7 +1013,8 @@ server <- function(input, output, session) {
     local({
       id <- q
       niveles <- niveles_preguntas[[id]]
-      titulo <- paste("Pregunta", sub("Q", "", id))
+      # Título completo de la pregunta (el mismo que se ve en la tarjeta)
+      titulo <- titulos_preguntas[[id]]
       
       output[[paste0("score_", id)]] <- renderUI({
         div(style = "font-size: 0.9rem; font-weight: 500; color: #8A8D91; letter-spacing: 0.5px; margin-bottom: 6px;",
@@ -990,8 +1040,3 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui, server)
-
-
-
-
-
